@@ -1,0 +1,63 @@
+
+# Stock Portfolio Tracker
+# CodeAlpha Internship - Task 2
+
+# Predefined stock prices
+stock_prices = {
+    "AAPL": 180,
+    "TSLA": 250
+}
+
+# Empty dictionary to store user portfolio
+portfolio = {}
+
+print("===== STOCK PORTFOLIO TRACKER =====")
+print("Available Stocks:")
+print("AAPL - $180")
+print("TSLA - $250")
+
+# Get stock details from user
+while True:
+    stock_name = input("\nEnter stock name (or 'done' to finish): ").upper()
+
+    if stock_name == "DONE":
+        break
+
+    if stock_name not in stock_prices:
+        print("Stock not available. Please try again.")
+        continue
+
+    try:
+        quantity = int(input("Enter quantity: "))
+
+        if quantity <= 0:
+            print("Please enter a quantity greater than zero.")
+            continue
+
+        # Store stock quantity
+        portfolio[stock_name] = portfolio.get(stock_name, 0) + quantity
+
+        print("Stock added successfully!")
+
+    except ValueError:
+        print("Please enter a valid whole number.")
+
+# Calculate total investment
+total_investment = 0
+
+print("\n===== YOUR PORTFOLIO =====")
+
+for stock, quantity in portfolio.items():
+    price = stock_prices[stock]
+    value = price * quantity
+
+    total_investment += value
+
+    print(stock, "| Quantity:", quantity,
+          "| Price: $", price,
+          "| Total: $", value)
+
+print("\nTotal Investment Value: $", total_investment)
+# Save portfolio to a text file
+print("\nPortfolio calculation completed successfully!")
+print("Thank you for using Stock Portfolio Tracker!")
